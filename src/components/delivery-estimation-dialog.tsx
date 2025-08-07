@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
+import { useEffect, useState, useCallback } from 'react';
+import { APIProvider, Map, Marker, useMapsLibrary, useMap } from '@vis.gl/react-google-maps';
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -15,15 +15,35 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AlertTriangle } from 'lucide-react';
+import { AlertTriangle, Loader2 } from 'lucide-react';
+
+const defaultPosition = { lat: 51.5072, lng: -0.1276 };
+
+function DeliveryMap({ position }: { position: google.maps.LatLngLiteral }) {
+    const map = useMap();
+
+    useEffect(() => {
+        if (map) {
+            map.panTo(position);
+        }
+    }, [map, position]);
+    
+    return (
+        <>
+            <Marker position={position} />
+        </>
+    )
+}
 
 export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
-  const [address, setAddress] = useState('');
+  const [address, setAddress] = useState('Buckingham Palace, London');
+  const [markerPosition, setMarkerPosition] = useState<google.maps.LatLngLiteral>(defaultPosition);
+  const [loading, setLoading] = useState(false);
   const { toast } = useToast();
-  const defaultPosition = { lat: 51.5072, lng: -0.1276 };
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
+  const geocodingApiLoaded = useMapsLibrary('geocoding');
 
-  const handleCheckDelivery = () => {
+  const handleGeocode = useCallback(async () => {
     if (address.trim() === '') {
         toast({
             variant: "destructive",
@@ -32,12 +52,45 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
         });
         return;
     }
-    toast({
-        title: "Delivery Confirmed!",
-        description: `We can deliver to ${address}. Your order will arrive in ~30-45 minutes.`,
-    });
-    onOpenChange(false);
-  }
+    if (!geocodingApiLoaded) {
+      toast({
+        variant: "destructive",
+        title: "Geocoding service not available",
+        description: "Please try again in a moment.",
+      });
+      return;
+    }
+
+    setLoading(true);
+    const geocoder = new window.google.maps.Geocoder();
+    try {
+      const response = await geocoder.geocode({ address });
+      if (response.results[0]) {
+        const location = response.results[0].geometry.location;
+        setMarkerPosition({ lat: location.lat(), lng: location.lng() });
+        toast({
+            title: "Delivery Confirmed!",
+            description: `We can deliver to ${response.results[0].formatted_address}. Your order will arrive in ~30-45 minutes.`,
+        });
+        onOpenChange(false);
+      } else {
+        toast({
+            variant: "destructive",
+            title: "Address not found",
+            description: "We couldn't find that address. Please check and try again.",
+        });
+      }
+    } catch (error) {
+      console.error('Geocoding error:', error);
+      toast({
+        variant: "destructive",
+        title: "Geocoding Error",
+        description: "There was a problem finding the address.",
+      });
+    } finally {
+        setLoading(false);
+    }
+  }, [address, geocodingApiLoaded, onOpenChange, toast]);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -81,7 +134,7 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
                   mapId="speedyGrocerMap"
                   className="h-full w-full"
                 >
-                  <Marker position={defaultPosition} />
+                  <DeliveryMap position={markerPosition} />
                 </Map>
               </APIProvider>
             ) : (
@@ -92,7 +145,10 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
           </div>
         </div>
         <DialogFooter>
-          <Button type="button" onClick={handleCheckDelivery} className="w-full sm:w-auto">Check Delivery</Button>
+          <Button type="button" onClick={handleGeocode} disabled={loading} className="w-full sm:w-auto">
+            {loading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            Check Delivery
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
