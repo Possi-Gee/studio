@@ -3,13 +3,12 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  apiKey: "AIzaSyCbpEAPhvdDVsa0xej-I5tbNmkK-scOVFA",
   authDomain: "swiftshop-gh.firebaseapp.com",
   projectId: "swiftshop-gh",
-  storageBucket: "swiftshop-gh.appspot.com",
-  messagingSenderId: "1057404474472",
-  appId: "1:1057404474472:web:13e56c7128532f1f51e01b",
-  measurementId: "G-G652RLH5E1"
+  storageBucket: "swiftshop-gh.firebasestorage.app",
+  messagingSenderId: "437203818271",
+  appId: "1:437203818271:web:5fb2605b51cd173453422a"
 };
 
 // Initialize Firebase
