@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { GoogleAuthProvider, signInWithPopup, signOut } from 'firebase/auth';
+import { GoogleAuthProvider, signInWithRedirect } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
 import { Button } from '@/components/ui/button';
 import {
@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
+import { signOut } from 'firebase/auth';
 
 // A simple SVG for the Google icon
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -33,12 +34,9 @@ export function AuthDialog({ open, onOpenChange }: { open: boolean; onOpenChange
     setLoading(true);
     try {
       const provider = new GoogleAuthProvider();
-      await signInWithPopup(auth, provider);
-      onOpenChange(false);
-      toast({
-        title: "Signed In Successfully",
-        description: "Welcome back!",
-      });
+      await signInWithRedirect(auth, provider);
+      // The page will redirect, so the code below might not execute if successful.
+      // We handle success feedback in the AuthProvider now.
     } catch (error) {
       console.error("Sign in error:", error);
       toast({
@@ -46,7 +44,6 @@ export function AuthDialog({ open, onOpenChange }: { open: boolean; onOpenChange
         title: "Sign In Failed",
         description: "There was a problem signing you in. Please try again.",
       });
-    } finally {
       setLoading(false);
     }
   };
