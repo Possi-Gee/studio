@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ShoppingBasket } from 'lucide-react';
 import { ShoppingCart } from '@/components/shopping-cart';
+import { UserNav } from '@/components/user-nav';
 
 export default function Header() {
   return (
@@ -13,8 +14,9 @@ export default function Header() {
           <span className="font-bold inline-block font-headline">SpeedyGrocer</span>
         </Link>
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <nav className="flex items-center space-x-1">
+          <nav className="flex items-center space-x-2">
             <ShoppingCart />
+            <UserNav />
           </nav>
         </div>
       </div>

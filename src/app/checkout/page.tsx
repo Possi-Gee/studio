@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import Image from 'next/image';
 import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
@@ -26,6 +27,8 @@ import {
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useAuth } from '@/hooks/use-auth';
+import { AuthDialog } from '@/components/auth-dialog';
 
 const shippingSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -99,14 +102,15 @@ function OrderSummary() {
 }
 
 function ShippingForm({onSubmit}: {onSubmit: (data: ShippingFormData) => void}) {
+    const { user } = useAuth();
     const form = useForm<ShippingFormData>({
         resolver: zodResolver(shippingSchema),
         defaultValues: {
-            name: '',
+            name: user?.displayName || '',
             address: '',
             city: '',
             zip: '',
-            email: ''
+            email: user?.email || ''
         },
     });
 
@@ -197,8 +201,10 @@ function ShippingForm({onSubmit}: {onSubmit: (data: ShippingFormData) => void}) 
 }
 
 export default function CheckoutPage() {
+  const { user } = useAuth();
   const { cartItems, clearCart } = useCart();
   const { toast } = useToast();
+  const [authDialogOpen, setAuthDialogOpen] = useState(false);
 
   const handlePlaceOrder = (data: ShippingFormData) => {
     console.log("Order placed:", {
@@ -212,10 +218,20 @@ export default function CheckoutPage() {
     });
 
     clearCart();
-    
-    // In a real app, you would redirect to an order confirmation page
-    // For now, we'll just clear the cart and show a toast.
   };
+
+  if (!user) {
+    return (
+      <div className="container mx-auto px-4 py-8 text-center">
+        <h1 className="text-3xl font-bold mb-4">Please Log In</h1>
+        <p className="text-muted-foreground mb-8">
+          You need to be logged in to proceed to checkout.
+        </p>
+        <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
+        <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
+      </div>
+    );
+  }
 
   if (cartItems.length === 0) {
     return (
