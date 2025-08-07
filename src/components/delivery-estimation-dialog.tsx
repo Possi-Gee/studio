@@ -19,16 +19,9 @@ import { AlertTriangle } from 'lucide-react';
 
 export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [address, setAddress] = useState('');
-  const [currentUrl, setCurrentUrl] = useState('');
   const { toast } = useToast();
   const defaultPosition = { lat: 51.5072, lng: -0.1276 };
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
-
-  useEffect(() => {
-    if (window) {
-      setCurrentUrl(window.location.origin);
-    }
-  }, []);
 
   const handleCheckDelivery = () => {
     if (address.trim() === '') {
@@ -62,17 +55,6 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
                 <AlertTitle>Configuration Error</AlertTitle>
                 <AlertDescription>
                     The Google Maps API key is missing. Please add it to your <code>.env.local</code> file.
-                </AlertDescription>
-            </Alert>
-          )}
-           {apiKey && currentUrl && (
-             <Alert>
-                <AlertTriangle className="h-4 w-4" />
-                <AlertTitle>Is the map not loading?</AlertTitle>
-                <AlertDescription>
-                  <p>Make sure your API key has the correct restrictions in the Google Cloud Console.</p>
-                  <p className="font-semibold mt-2">Your site URL to authorize:</p>
-                  <code className="text-xs font-mono p-1 bg-muted rounded-md relative break-all">{currentUrl}/*</code>
                 </AlertDescription>
             </Alert>
           )}
@@ -110,7 +92,7 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
           </div>
         </div>
         <DialogFooter>
-          <Button type="button" onClick={handleCheckDelivery} className="w-full sm:w-auto" variant="outline">Check Delivery</Button>
+          <Button type="button" onClick={handleCheckDelivery} className="w-full sm:w-auto">Check Delivery</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
