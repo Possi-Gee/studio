@@ -3,13 +3,13 @@ import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: "YOUR_API_KEY",
+  authDomain: "swiftshop-gh.firebaseapp.com",
+  projectId: "swiftshop-gh",
+  storageBucket: "swiftshop-gh.appspot.com",
+  messagingSenderId: "1057404474472",
+  appId: "1:1057404474472:web:13e56c7128532f1f51e01b",
+  measurementId: "G-G652RLH5E1"
 };
 
 // Initialize Firebase
