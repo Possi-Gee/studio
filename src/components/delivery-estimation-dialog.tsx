@@ -21,12 +21,6 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
   const defaultPosition = { lat: 51.5072, lng: -0.1276 };
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
 
-  useEffect(() => {
-    if (open) {
-      console.log('Using Google Maps API Key:', apiKey ? `...${apiKey.slice(-4)}` : 'Not found');
-    }
-  }, [open, apiKey]);
-
   const handleCheckDelivery = () => {
     if (address.trim() === '') {
         toast({
