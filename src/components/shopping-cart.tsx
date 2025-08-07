@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
 import {
@@ -17,11 +18,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { Badge } from '@/components/ui/badge';
 import { ShoppingCartIcon, Plus, Minus, Trash2 } from 'lucide-react';
-import { DeliveryEstimationDialog } from './delivery-estimation-dialog';
 
 export function ShoppingCart() {
-  const { cartItems, updateQuantity, removeFromCart, getCartTotal, getCartItemCount } = useCart();
-  const [isDeliveryDialogOpen, setDeliveryDialogOpen] = useState(false);
+  const { cartItems, updateQuantity, removeFromCart, getCartTotal, getCartItemCount, clearCart } = useCart();
   const itemCount = getCartItemCount();
 
   return (
@@ -39,8 +38,14 @@ export function ShoppingCart() {
           </Button>
         </SheetTrigger>
         <SheetContent className="flex w-full flex-col pr-0 sm:max-w-lg">
-          <SheetHeader className="px-6">
+          <SheetHeader className="px-6 flex-row justify-between items-center">
             <SheetTitle>Your Cart ({itemCount} items)</SheetTitle>
+            {itemCount > 0 && (
+                <Button variant="outline" size="sm" onClick={clearCart}>
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Clear Cart
+                </Button>
+            )}
           </SheetHeader>
           <Separator />
           {cartItems.length > 0 ? (
@@ -89,9 +94,11 @@ export function ShoppingCart() {
                         <span>${getCartTotal().toFixed(2)}</span>
                     </div>
                     <SheetClose asChild>
-                        <Button className="w-full bg-accent text-accent-foreground hover:bg-accent/90" onClick={() => setDeliveryDialogOpen(true)}>
-                            Proceed to Checkout
-                        </Button>
+                      <Button asChild className="w-full bg-accent text-accent-foreground hover:bg-accent/90">
+                        <Link href="/checkout">
+                          Proceed to Checkout
+                        </Link>
+                      </Button>
                     </SheetClose>
                 </div>
               </SheetFooter>
@@ -108,7 +115,6 @@ export function ShoppingCart() {
           )}
         </SheetContent>
       </Sheet>
-      <DeliveryEstimationDialog open={isDeliveryDialogOpen} onOpenChange={setDeliveryDialogOpen} />
     </>
   );
 }
