@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { APIProvider, Map, Marker } from '@vis.gl/react-google-maps';
 import { Button } from '@/components/ui/button';
 import {
@@ -19,6 +19,13 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
   const [address, setAddress] = useState('');
   const { toast } = useToast();
   const defaultPosition = { lat: 51.5072, lng: -0.1276 };
+  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || '';
+
+  useEffect(() => {
+    if (open) {
+      console.log('Using Google Maps API Key:', apiKey ? `...${apiKey.slice(-4)}` : 'Not found');
+    }
+  }, [open, apiKey]);
 
   const handleCheckDelivery = () => {
     if (address.trim() === '') {
@@ -59,7 +66,7 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
             />
           </div>
           <div className="h-[300px] w-full rounded-lg border bg-muted overflow-hidden">
-            <APIProvider apiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ''}>
+            <APIProvider apiKey={apiKey}>
               <Map
                 defaultCenter={defaultPosition}
                 defaultZoom={11}
@@ -73,7 +80,7 @@ export function DeliveryEstimationDialog({ open, onOpenChange }: { open: boolean
             </APIProvider>
           </div>
           <p className="text-xs text-center text-muted-foreground">
-            A Google Maps API key is required for the map to function correctly.
+            A Google Maps API key is required for the map to function correctly. If the map is not loading, please check the console for errors and ensure your API key is set.
           </p>
         </div>
         <DialogFooter>
