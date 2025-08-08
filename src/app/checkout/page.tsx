@@ -29,6 +29,9 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '@/hooks/use-auth';
 import { AuthDialog } from '@/components/auth-dialog';
+import { RefreshCw } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+
 
 const shippingSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -205,6 +208,7 @@ export default function CheckoutPage() {
   const { cartItems, clearCart } = useCart();
   const { toast } = useToast();
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
+  const router = useRouter();
 
   const handlePlaceOrder = (data: ShippingFormData) => {
     console.log("Order placed:", {
@@ -224,10 +228,19 @@ export default function CheckoutPage() {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
         <h1 className="text-3xl font-bold mb-4">Please Log In</h1>
-        <p className="text-muted-foreground mb-8">
+        <p className="text-muted-foreground mb-6">
           You need to be logged in to proceed to checkout.
         </p>
-        <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
+         <div className="flex justify-center gap-4">
+            <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
+            <Button variant="outline" onClick={() => router.refresh()}>
+                <RefreshCw className="mr-2 h-4 w-4" />
+                Refresh Status
+            </Button>
+        </div>
+        <p className="text-sm text-muted-foreground mt-4">
+            If you have just signed in, please click "Refresh Status".
+        </p>
         <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
       </div>
     );
