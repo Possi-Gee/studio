@@ -25,12 +25,13 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '@/hooks/use-auth';
 import { AuthDialog } from '@/components/auth-dialog';
-import { Loader2 } from 'lucide-react';
+import { CreditCard, Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 const shippingSchema = z.object({
@@ -39,6 +40,9 @@ const shippingSchema = z.object({
   city: z.string().min(2, { message: 'City must be at least 2 characters.' }),
   zip: z.string().regex(/^\d{5}$/, { message: 'Must be a 5-digit zip code.' }),
   email: z.string().email({ message: 'Please enter a valid email.' }),
+  paymentMethod: z.string({
+    required_error: "You need to select a payment method.",
+  }),
 });
 
 type ShippingFormData = z.infer<typeof shippingSchema>;
@@ -135,77 +139,122 @@ function ShippingForm({onSubmit}: {onSubmit: (data: ShippingFormData) => void}) 
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
             <Card>
                 <CardHeader>
-                    <CardTitle>Shipping Details</CardTitle>
-                    <CardDescription>Enter your address to receive your order.</CardDescription>
+                    <CardTitle>Shipping & Payment</CardTitle>
+                    <CardDescription>Enter your address and choose a payment method.</CardDescription>
                 </CardHeader>
-                <CardContent className="grid gap-4">
-                    <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                            <Input placeholder="John Doe" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                    <FormField
-                    control={form.control}
-                    name="address"
-                    render={({ field }) => (
-                        <FormItem>
-                        <FormLabel>Address</FormLabel>
-                        <FormControl>
-                            <Input placeholder="123 Main St" {...field} />
-                        </FormControl>
-                        <FormMessage />
-                        </FormItem>
-                    )}
-                    />
-                     <div className="grid grid-cols-2 gap-4">
-                        <FormField
-                        control={form.control}
-                        name="city"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>City</FormLabel>
-                            <FormControl>
-                                <Input placeholder="Anytown" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name="zip"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Zip Code</FormLabel>
-                            <FormControl>
-                                <Input placeholder="12345" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                     </div>
+                <CardContent className="grid gap-6">
+                    <div className="grid gap-4">
                       <FormField
-                        control={form.control}
-                        name="email"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Email</FormLabel>
-                            <FormControl>
-                                <Input placeholder="you@example.com" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>Full Name</FormLabel>
+                          <FormControl>
+                              <Input placeholder="John Doe" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                      />
+                      <FormField
+                      control={form.control}
+                      name="address"
+                      render={({ field }) => (
+                          <FormItem>
+                          <FormLabel>Address</FormLabel>
+                          <FormControl>
+                              <Input placeholder="123 Main St" {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          </FormItem>
+                      )}
+                      />
+                      <div className="grid grid-cols-2 gap-4">
+                          <FormField
+                          control={form.control}
+                          name="city"
+                          render={({ field }) => (
+                              <FormItem>
+                              <FormLabel>City</FormLabel>
+                              <FormControl>
+                                  <Input placeholder="Anytown" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                              </FormItem>
+                          )}
+                          />
+                          <FormField
+                          control={form.control}
+                          name="zip"
+                          render={({ field }) => (
+                              <FormItem>
+                              <FormLabel>Zip Code</FormLabel>
+                              <FormControl>
+                                  <Input placeholder="12345" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                              </FormItem>
+                          )}
+                          />
+                      </div>
+                        <FormField
+                          control={form.control}
+                          name="email"
+                          render={({ field }) => (
+                              <FormItem>
+                              <FormLabel>Email</FormLabel>
+                              <FormControl>
+                                  <Input placeholder="you@example.com" {...field} />
+                              </FormControl>
+                              <FormMessage />
+                              </FormItem>
+                          )}
+                          />
+                    </div>
+                    <Separator/>
+                    <FormField
+                      control={form.control}
+                      name="paymentMethod"
+                      render={({ field }) => (
+                        <FormItem className="space-y-3">
+                          <FormLabel className="font-semibold">Payment Method</FormLabel>
+                          <FormControl>
+                            <RadioGroup
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              className="flex flex-col space-y-1"
+                            >
+                              <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4">
+                                <FormControl>
+                                  <RadioGroupItem value="card" />
+                                </FormControl>
+                                <FormLabel className="font-normal flex items-center gap-2">
+                                  <CreditCard className="h-5 w-5" /> Credit/Debit Card
+                                </FormLabel>
+                              </FormItem>
+                              <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4">
+                                <FormControl>
+                                  <RadioGroupItem value="mtn" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                  MTN Mobile Money
+                                </FormLabel>
+                              </FormItem>
+                               <FormItem className="flex items-center space-x-3 space-y-0 rounded-md border p-4">
+                                <FormControl>
+                                  <RadioGroupItem value="telecel" />
+                                </FormControl>
+                                <FormLabel className="font-normal">
+                                 Telecel Cash
+                                </FormLabel>
+                              </FormItem>
+                            </RadioGroup>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
                 </CardContent>
                 <CardFooter>
                     <Button type="submit" className="w-full">Place Order</Button>
