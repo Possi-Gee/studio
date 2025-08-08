@@ -222,6 +222,7 @@ export default function CheckoutPage() {
     });
 
     clearCart();
+    router.push('/');
   };
 
   if (!user) {
@@ -254,7 +255,7 @@ export default function CheckoutPage() {
           You can't proceed to checkout without any items.
         </p>
         <Button asChild>
-          <a href="/">Continue Shopping</a>
+          <Link href="/">Continue Shopping</Link>
         </Button>
       </div>
     );

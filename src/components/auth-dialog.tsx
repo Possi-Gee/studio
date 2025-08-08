@@ -78,6 +78,8 @@ export function AuthDialog({ open, onOpenChange }: { open: boolean; onOpenChange
 export async function handleSignOut() {
     try {
         await signOut(auth);
+        // Force a reload of the page to ensure all state is cleared.
+        window.location.reload();
     } catch (error) {
         console.error("Sign out error:", error);
     }
