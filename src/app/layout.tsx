@@ -28,7 +28,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-body antialiased min-h-screen bg-background')}>
+      <body className={cn('font-body antialiased')}>
         <AuthProvider>
           <CartProvider>
             <div className="relative flex min-h-screen flex-col">
