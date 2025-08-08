@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -234,7 +235,7 @@ export default function CheckoutPage() {
         </p>
          <div className="flex justify-center gap-4">
             <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
-            <Button variant="outline" onClick={() => router.refresh()}>
+            <Button variant="outline" onClick={() => window.location.reload()}>
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Refresh Status
             </Button>
