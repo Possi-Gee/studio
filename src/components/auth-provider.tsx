@@ -35,8 +35,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }),
     [user, loading]
   );
-  
-  if (loading) {
+
+  // Show a full-screen loader only on the initial load.
+  // Subsequent navigations will not be blocked.
+  if (loading && user === null) {
     return (
       <div className="flex items-center justify-center h-screen">
         <LoaderCircle className="h-8 w-8 animate-spin" />
