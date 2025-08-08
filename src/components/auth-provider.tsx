@@ -17,16 +17,16 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isHandlingRedirect, setIsHandlingRedirect] = useState(true);
   const { toast } = useToast();
 
   useEffect(() => {
-    // This handles the redirect result after returning from Google sign-in
     getRedirectResult(auth)
       .then((result) => {
         if (result) {
           toast({
             title: "Signed In Successfully",
-            description: "Welcome back!",
+            description: `Welcome back, ${result.user.displayName}!`,
           });
         }
       })
@@ -38,8 +38,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           description: "There was a problem signing you in. Please try again.",
         });
       }).finally(() => {
-        // This makes sure we don't show the loader forever if there's no redirect.
-        // The onAuthStateChanged will handle the final user state.
+        setIsHandlingRedirect(false);
       });
 
     const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -53,15 +52,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const value = useMemo(
     () => ({
       user,
-      loading,
+      loading: loading || isHandlingRedirect,
     }),
-    [user, loading]
+    [user, loading, isHandlingRedirect]
   );
 
-  if (loading) {
+  if (loading || isHandlingRedirect) {
     return (
       <div className="flex items-center justify-center h-screen">
         <Loader2 className="h-8 w-8 animate-spin" />
+        <span className="ml-4">Verifying authentication...</span>
       </div>
     );
   }
