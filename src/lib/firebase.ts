@@ -1,5 +1,5 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getAuth, browserSessionPersistence, initializeAuth } from 'firebase/auth';
+import { getAuth, browserSessionPersistence } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
 const firebaseConfig = {
@@ -14,10 +14,10 @@ const firebaseConfig = {
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-// Use browserSessionPersistence to ensure auth state is maintained across redirects in this environment.
-const auth = initializeAuth(app, {
-  persistence: browserSessionPersistence
-});
+// Get the auth instance. This will use browser session persistence.
+const auth = getAuth(app);
+auth.setPersistence(browserSessionPersistence);
+
 
 const db = getFirestore(app);
 
