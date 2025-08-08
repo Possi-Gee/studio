@@ -17,6 +17,11 @@ const AppStoreIcon = (props: React.SVGProps<SVGSVGElement>) => (
         </g>
         <text x="55" y="23" fill="white" fontSize="12" fontFamily="Arial, sans-serif">Download on the</text>
         <text x="55" y="38" fill="white" fontSize="18" fontFamily="Arial, sans-serif" fontWeight="bold">App Store</text>
+        <defs>
+          <clipPath id="clip0_105_2">
+            <rect width="24" height="24" fill="white" transform="translate(24 13)"/>
+          </clipPath>
+        </defs>
     </svg>
 );
 
@@ -251,5 +256,3 @@ export function Footer() {
 }
 
 export default Footer;
-
-    
