@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -30,7 +31,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '@/hooks/use-auth';
 import { AuthDialog } from '@/components/auth-dialog';
-import { RefreshCw } from 'lucide-react';
+import { Loader2, RefreshCw } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 
@@ -205,7 +206,7 @@ function ShippingForm({onSubmit}: {onSubmit: (data: ShippingFormData) => void}) 
 }
 
 export default function CheckoutPage() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const { cartItems, clearCart } = useCart();
   const { toast } = useToast();
   const [authDialogOpen, setAuthDialogOpen] = useState(false);
@@ -226,6 +227,17 @@ export default function CheckoutPage() {
     router.push('/');
   };
 
+  if (loading) {
+     return (
+        <div className="container mx-auto px-4 py-8 text-center">
+            <div className="flex justify-center items-center gap-4">
+                <Loader2 className="h-8 w-8 animate-spin" />
+                <p className="text-muted-foreground">Verifying authentication...</p>
+            </div>
+        </div>
+     );
+  }
+
   if (!user) {
     return (
       <div className="container mx-auto px-4 py-8 text-center">
@@ -235,7 +247,7 @@ export default function CheckoutPage() {
         </p>
          <div className="flex justify-center gap-4">
             <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
-            <Button variant="outline" onClick={() => window.location.reload()}>
+            <Button variant="outline" onClick={() => router.refresh()}>
                 <RefreshCw className="mr-2 h-4 w-4" />
                 Refresh Status
             </Button>
