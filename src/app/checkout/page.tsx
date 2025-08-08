@@ -1,13 +1,12 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCart } from '@/hooks/use-cart';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { useToast } from '@/hooks/use-toast';
 import {
@@ -31,9 +30,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useAuth } from '@/hooks/use-auth';
 import { AuthDialog } from '@/components/auth-dialog';
-import { Loader2, RefreshCw } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-
 
 const shippingSchema = z.object({
   name: z.string().min(2, { message: 'Name must be at least 2 characters.' }),
@@ -111,13 +109,26 @@ function ShippingForm({onSubmit}: {onSubmit: (data: ShippingFormData) => void}) 
     const form = useForm<ShippingFormData>({
         resolver: zodResolver(shippingSchema),
         defaultValues: {
-            name: user?.displayName || '',
+            name: '',
             address: '',
             city: '',
             zip: '',
-            email: user?.email || ''
+            email: ''
         },
     });
+
+    useEffect(() => {
+        if (user) {
+            form.reset({
+                name: user.displayName || '',
+                email: user.email || '',
+                address: '',
+                city: '',
+                zip: '',
+            });
+        }
+    }, [user, form]);
+
 
     return (
         <Form {...form}>
@@ -245,16 +256,7 @@ export default function CheckoutPage() {
         <p className="text-muted-foreground mb-6">
           You need to be logged in to proceed to checkout.
         </p>
-         <div className="flex justify-center gap-4">
-            <Button onClick={() => setAuthDialogOpen(true)}>Login</Button>
-            <Button variant="outline" onClick={() => router.refresh()}>
-                <RefreshCw className="mr-2 h-4 w-4" />
-                Refresh Status
-            </Button>
-        </div>
-        <p className="text-sm text-muted-foreground mt-4">
-            If you have just signed in, please click "Refresh Status".
-        </p>
+        <Button onClick={() => setAuthDialogOpen(true)}>Login or Sign Up</Button>
         <AuthDialog open={authDialogOpen} onOpenChange={setAuthDialogOpen} />
       </div>
     );
