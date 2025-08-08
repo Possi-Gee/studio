@@ -9,24 +9,28 @@ import { Label } from '@/components/ui/label';
 import { Mail, Star, Facebook, Instagram, Twitter } from 'lucide-react';
 
 const AppStoreIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 300 101" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <rect width="300" height="100.8" rx="14.4" fill="black"/>
-        <text x="90" y="45" fill="white" fontSize="24" fontFamily="Arial, sans-serif">Download on the</text>
-        <text x="90" y="75" fill="white" fontSize="36" fontFamily="Arial, sans-serif" fontWeight="bold">App Store</text>
-        <path d="M48.068 36.5C41.618 36.5 36.818 41.75 36.818 49.325C36.818 56.825 41.818 62.45 48.668 62.3C49.068 67.7 53.618 70.25 56.518 70.25C59.318 70.25 60.668 68.75 63.668 68.75C66.718 68.75 67.918 70.325 70.718 70.25C73.418 70.175 76.568 68.15 78.068 65.375C70.618 62.825 67.918 55.1 67.918 55.1C75.768 51.575 78.668 43.85 78.668 43.85C75.968 39.275 71.018 36.5 71.018 36.5C68.618 35.75 66.068 36.5 66.068 36.5C59.768 36.425 58.718 40.55 58.718 40.55C58.718 40.55 57.518 36.575 54.118 36.5H48.068Z" fill="#F0F0F0"/>
-        <path d="M62.318 33.5C63.818 31.625 65.168 28.775 64.568 26C62.468 26.15 59.918 27.5 58.118 29.3C56.918 30.425 55.668 32.15 56.318 34.325C58.418 34.85 60.818 34.25 62.318 33.5Z" fill="#F0F0F0"/>
+    <svg width="150" height="50" viewBox="0 0 150 50" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <rect width="150" height="50" rx="7.2" fill="black"/>
+        <g clipPath="url(#clip0_105_2)">
+            <path d="M30.4079 18.25C27.0579 18.25 24.5579 20.925 24.5579 24.6625C24.5579 28.4125 27.1579 31.225 30.7079 31.15C30.9079 33.85 33.1579 35.125 34.6079 35.125C36.0079 35.125 36.6879 34.375 38.1879 34.375C39.7179 34.375 40.3079 35.1625 41.7079 35.125C43.0579 35.0875 44.6379 34.075 45.3879 32.6875C41.6579 31.4125 40.3079 27.55 40.3079 27.55C44.2379 25.7875 45.6879 21.925 45.6879 21.925C44.3379 19.6375 41.8579 18.25 41.8579 18.25C40.6579 17.875 39.3879 18.25 39.3879 18.25C36.2379 18.2125 35.7079 20.275 35.7079 20.275C35.7079 20.275 35.1079 18.2875 33.4079 18.25H30.4079Z" fill="#F0F0F0"/>
+            <path d="M37.5079 16.75C38.2579 15.8125 38.9379 14.3875 38.6379 13C37.5879 13.075 36.3079 13.75 35.4079 14.65C34.8079 15.2125 34.1879 16.075 34.5079 17.1625C35.5579 17.425 36.7579 17.125 37.5079 16.75Z" fill="#F0F0F0"/>
+        </g>
+        <text x="55" y="23" fill="white" fontSize="12" fontFamily="Arial, sans-serif">Download on the</text>
+        <text x="55" y="38" fill="white" fontSize="18" fontFamily="Arial, sans-serif" fontWeight="bold">App Store</text>
     </svg>
 );
 
 const GooglePlayIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg viewBox="0 0 300 101" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <rect width="300" height="100.8" rx="14.4" fill="black"/>
-        <text x="90" y="45" fill="white" fontSize="24" fontFamily="Arial, sans-serif">GET IT ON</text>
-        <text x="90" y="75" fill="white" fontSize="36" fontFamily="Arial, sans-serif" fontWeight="bold">Google Play</text>
-        <path d="M48.898 33.32L51.538 34.94L71.758 23L61.018 16.58L48.898 33.32Z" fill="#00A04D"/>
-        <path d="M48.898 67.4L61.018 84.14L71.758 77.72L51.538 65.78L48.898 67.4Z" fill="#0073D9"/>
-        <path d="M25.798 50.36L48.898 33.32L48.898 67.4L25.798 50.36Z" fill="#FFC900"/>
-        <path d="M74.878 50.36L51.538 34.94V65.78L74.878 50.36Z" fill="#E84335"/>
+    <svg width="150" height="50" viewBox="0 0 150 50" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <rect width="150" height="50" rx="7.2" fill="black"/>
+        <g>
+            <path d="M30.824 16.66L32.144 17.47L42.254 11.5L36.884 8.79L30.824 16.66Z" fill="#00A04D"/>
+            <path d="M30.824 33.7L36.884 42.07L42.254 38.86L32.144 32.89L30.824 33.7Z" fill="#0073D9"/>
+            <path d="M19.274 25.18L30.824 16.66V33.7L19.274 25.18Z" fill="#FFC900"/>
+            <path d="M43.814 25.18L32.144 17.47V32.89L43.814 25.18Z" fill="#E84335"/>
+        </g>
+        <text x="55" y="23" fill="white" fontSize="12" fontFamily="Arial, sans-serif">GET IT ON</text>
+        <text x="55" y="38" fill="white" fontSize="18" fontFamily="Arial, sans-serif" fontWeight="bold">Google Play</text>
     </svg>
 );
 
@@ -87,7 +91,7 @@ export function Footer() {
                         <p className="text-sm">Get access to exclusive offers!</p>
                     </div>
                 </div>
-                <div className="flex gap-4 mt-4">
+                <div className="flex flex-col sm:flex-row gap-4 mt-4">
                     <Link href="#" aria-label="Download on the App Store">
                         <AppStoreIcon className="h-12 w-auto"/>
                     </Link>
@@ -247,3 +251,5 @@ export function Footer() {
 }
 
 export default Footer;
+
+    
