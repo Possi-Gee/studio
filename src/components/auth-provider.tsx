@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { createContext, useEffect, useState, useMemo } from 'react';
 import { onAuthStateChanged, getRedirectResult, type User } from 'firebase/auth';
 import { auth } from '@/lib/firebase';
-import { Loader2 } from 'lucide-react';
+import { Loader2 as LoaderCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
 interface AuthContextType {
@@ -17,9 +17,12 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [isInitialLoad, setIsInitialLoad] = useState(true); // Track initial mount
   const { toast } = useToast();
 
   useEffect(() => {
+    setIsInitialLoad(false); // Set to false after the first render on the client
+    
     // This flag helps prevent toast from showing on initial load
     let hasCheckedRedirectResult = false;
 
@@ -63,10 +66,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   );
   
   // Display a loading indicator while we check for an active session.
-  if (loading) {
+  // Don't show the loader on the very first render to avoid hydration mismatch.
+  if (loading || isInitialLoad) {
     return (
       <div className="flex items-center justify-center h-screen">
-        <Loader2 className="h-8 w-8 animate-spin" />
+        <LoaderCircle className="h-8 w-8 animate-spin" />
         <span className="ml-4">Verifying authentication...</span>
       </div>
     );
