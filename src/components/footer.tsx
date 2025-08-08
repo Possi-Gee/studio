@@ -170,10 +170,11 @@ export function Footer() {
             </div>
             <div>
               <h4 className="font-bold mb-4 text-white">PAYMENT METHODS</h4>
-              <div className="flex items-center space-x-4">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
                 <p>VISA</p>
                 <p>MasterCard</p>
                 <p>MTN</p>
+                <p>Telecel Cash</p>
               </div>
             </div>
           </div>
@@ -256,3 +257,5 @@ export function Footer() {
 }
 
 export default Footer;
+
+    
